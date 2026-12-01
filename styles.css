@@ -228,10 +228,17 @@ code { font-family: var(--mono); font-size: 0.85em; background: var(--surface-st
 }
 .release-card:hover { transform: translateY(-2px); border-color: var(--border-strong); background: var(--surface-strong); }
 .release-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.release-version-wrapper { display: flex; align-items: center; gap: 8px; }
 .release-version {
   font-family: var(--mono); font-weight: 600; font-size: 0.85rem;
   padding: 3px 10px; border-radius: 8px; color: #fff;
   background: linear-gradient(135deg, var(--accent), var(--accent-3));
+}
+.latest-badge {
+  font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+  padding: 3px 10px; border-radius: 999px;
+  color: #fff; background: var(--ok); border: 1px solid rgba(34, 197, 94, 0.5);
+  box-shadow: 0 0 12px rgba(34, 197, 94, 0.4);
 }
 .release-title { margin: 0; font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
 .release-date { margin-left: auto; color: var(--faint); font-family: var(--mono); font-size: 0.82rem; }

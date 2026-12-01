@@ -219,15 +219,27 @@
       return;
     }
 
+    // Find the newest release overall (before filtering) to mark with "Latest"
+    const newestRelease = releases
+      .slice()
+      .sort((a, b) => new Date(b.date) - new Date(a.date))[0];
+
     filtered
       .slice()
       .sort((a, b) => new Date(b.date) - new Date(a.date))
       .forEach((release, index) => {
         const id = `v${slug(release.version)}`;
         const highlights = (release.highlights || []).map((h) => el('li', { text: h }));
+        const isNewest = release === newestRelease;
+
+        const versionElements = [el('span', { class: 'release-version', text: `v${release.version}` })];
+        if (isNewest) {
+          versionElements.push(el('span', { class: 'latest-badge', text: 'Latest' }));
+        }
+
         const card = el('article', { class: 'release-card' }, [
           el('div', { class: 'release-head' }, [
-            el('span', { class: 'release-version', text: `v${release.version}` }),
+            el('span', { class: 'release-version-wrapper' }, versionElements),
             el('h3', { class: 'release-title', text: release.title }),
             release.tag ? el('span', { class: 'tag', 'data-tag': slug(release.tag), text: release.tag }) : null,
             el('time', { class: 'release-date', datetime: release.date, text: formatDate(release.date) }),

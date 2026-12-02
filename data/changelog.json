@@ -9,12 +9,6 @@
     "level": "operational",
     "message": "All systems operational. No incidents in the last 11 days."
   },
-  "maintenance": {
-    "title": "Scheduled maintenance",
-    "starts_at": "2026-12-12T02:00:00Z",
-    "ends_at": "2026-12-12T04:00:00Z",
-    "message": "We are moving the Public API to new load balancers. API requests may fail for up to five minutes during this window. The dashboard is not affected."
-  },
   "components": [
     { "id": "api", "name": "Public API", "level": "operational", "incident_days": ["2026-10-09"] },
     { "id": "dashboard", "name": "Dashboard", "level": "operational", "incident_days": ["2026-09-30"] },

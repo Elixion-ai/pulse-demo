@@ -24,6 +24,14 @@
   ],
   "releases": [
     {
+      "version": "1.6.0",
+      "date": "2026-12-01",
+      "title": "Create tasks by email",
+      "tag": "Feature",
+      "description": "Every project can now have its own inbox address. An email sent to it becomes a task, replies are added as comments, and AI triage sets the type and priority.",
+      "highlights": ["A readable inbox address per project", "Replies land as comments on the same task", "AI triage fills in summary, type and priority"]
+    },
+    {
       "version": "1.4.0",
       "date": "2026-10-19",
       "title": "Component uptime at a glance",

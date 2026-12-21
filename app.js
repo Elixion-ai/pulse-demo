@@ -202,6 +202,33 @@
     });
   }
 
+  function createReleaseCard(release, options = {}) {
+    // options: { isNewest, index }
+    const isNewest = options.isNewest || false;
+    const index = options.index !== undefined ? options.index : 0;
+
+    const highlights = (release.highlights || []).map((h) => el('li', { text: h }));
+
+    const versionElements = [el('span', { class: 'release-version', text: `v${release.version}` })];
+    if (isNewest) {
+      versionElements.push(el('span', { class: 'latest-badge', text: 'Latest' }));
+    }
+
+    const card = el('article', { class: 'release-card' }, [
+      el('div', { class: 'release-head' }, [
+        el('span', { class: 'release-version-wrapper' }, versionElements),
+        el('h3', { class: 'release-title', text: release.title }),
+        release.tag ? el('span', { class: 'tag', 'data-tag': slug(release.tag), text: release.tag }) : null,
+        el('time', { class: 'release-date', datetime: release.date, text: formatDate(release.date) }),
+      ]),
+      el('p', { class: 'release-body', text: release.description || '' }),
+      highlights.length ? el('ul', { class: 'highlights' }, highlights) : null,
+    ]);
+
+    const id = `v${slug(release.version)}`;
+    return el('li', { class: 'release reveal', id, style: `transition-delay:${Math.min(index, 6) * 70}ms` }, [card]);
+  }
+
   function renderReleases(releases, activeFilter = null) {
     const list = document.getElementById('release-list');
     list.innerHTML = '';
@@ -228,26 +255,9 @@
       .slice()
       .sort((a, b) => new Date(b.date) - new Date(a.date))
       .forEach((release, index) => {
-        const id = `v${slug(release.version)}`;
-        const highlights = (release.highlights || []).map((h) => el('li', { text: h }));
         const isNewest = release === newestRelease;
-
-        const versionElements = [el('span', { class: 'release-version', text: `v${release.version}` })];
-        if (isNewest) {
-          versionElements.push(el('span', { class: 'latest-badge', text: 'Latest' }));
-        }
-
-        const card = el('article', { class: 'release-card' }, [
-          el('div', { class: 'release-head' }, [
-            el('span', { class: 'release-version-wrapper' }, versionElements),
-            el('h3', { class: 'release-title', text: release.title }),
-            release.tag ? el('span', { class: 'tag', 'data-tag': slug(release.tag), text: release.tag }) : null,
-            el('time', { class: 'release-date', datetime: release.date, text: formatDate(release.date) }),
-          ]),
-          el('p', { class: 'release-body', text: release.description || '' }),
-          highlights.length ? el('ul', { class: 'highlights' }, highlights) : null,
-        ]);
-        list.appendChild(el('li', { class: 'release reveal', id, style: `transition-delay:${Math.min(index, 6) * 70}ms` }, [card]));
+        const releaseCard = createReleaseCard(release, { isNewest, index });
+        list.appendChild(releaseCard);
       });
   }
 
